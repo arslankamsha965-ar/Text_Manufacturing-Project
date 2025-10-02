@@ -6,20 +6,23 @@ export default function Textform(props) {
         console.log("The Button is Clicked...");
         let newtext = text.toUpperCase();
         settext(newtext);
-
+        props.showAlert("Text is Converted...","success ");
     }
     const handleOnClickmix = () => {
         console.log("Text is mixed...");
         let mix = text.toLowerCase().split(" ").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
         settext(mix);
+        props.showAlert("Text is Converted...","success ");
     }
     const handleOnClicklower = () => {
         let newletter = text.toLowerCase();
         settext(newletter);
+        props.showAlert("Text is Converted...","success ");
     }
     const handleOnClickclear = () => {
         let clears = "";
         settext(clears);
+        props.showAlert("Text is Cleared...","success ");
     }
     const handleOnClickrepeat = () => {
         if (!text.trim()) {
@@ -46,10 +49,17 @@ export default function Textform(props) {
 
         alert(`Most repeated word(s): ${mostRepeated.join(", ")} (appeared ${max} times)`);
     };
+    const handleCopy=()=>{
+        let copy=document.getElementById("mybox");
+        copy.select();
+        navigator.clipboard.writeText(copy.value);
+        props.showAlert("Text is Copied...","success ");
+    }
     const handleOnChange = (event) => {
         console.log("Now write the text");
         settext(event.target.value)
     }
+
 
     const [text, settext] = useState("");
     return (
@@ -66,6 +76,7 @@ export default function Textform(props) {
                     <button className="btn btn-warning mt-4 me-3" onClick={handleOnClickmix}>Click Here to Capitalize</button>
                     <button className="btn btn-secondary mt-4 me-3" onClick={handleOnClickclear}>Click Here to Clear</button>
                     <button className="btn btn-success mt-4 me-3" onClick={handleOnClickrepeat}>Show Most Repeated Words</button>
+                    <button className="btn btn-primary mt-4 me-3" onClick={handleCopy}>Click Here to Copy</button>
 
                 </div>
             </div>
@@ -75,7 +86,7 @@ export default function Textform(props) {
                 <p>{text.split(" ").length} Words and {text.length} Total Alphabets</p>
                 <p><b>{0.010 * text.split(" ").length}</b> minutes read</p>
                 <h3>Preview</h3>
-                <p>{text}</p>
+                <p>{text.length>0 ? text : "Enter Text in text box to see the Preview:"}</p>
             </div>
         </>
     )

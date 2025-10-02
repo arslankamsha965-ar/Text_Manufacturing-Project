@@ -42,6 +42,14 @@ export default function About() {
             border: "2px solid white"
         })
     }
+    const toggleorangemode=()=>{
+        setMyStyle({
+            color: "black",
+            backgroundColor: "orange",
+            border: "2px solid white"
+
+        })
+    }
     return (
         <>
             <div>
@@ -98,7 +106,8 @@ export default function About() {
                 <div className="container mt-3">
                     <button type="button" onClick={toggleStylemode} className="btn btn-secondary me-3">{btntext}</button>
                     <button type="button" onClick={toggleBluemode} className="btn btn-primary me-3">Enable Blue theme</button>
-                    <button type="button" onClick={toggleyellowmode} className="btn btn-warning">Enable Yellow theme</button>
+                    <button type="button" onClick={toggleyellowmode} className="btn btn-warning me-3">Enable Yellow theme</button>
+                    <button type="button" onClick={toggleorangemode} className="btn btn-info">Enable Orange theme</button>
                 </div>
             </div>
         </>
