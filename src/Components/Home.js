@@ -1,28 +1,32 @@
 import React, { useState } from 'react';
 
 
-export default function Textform(props) {
+export default function Home(props) {
     const handleOnClick = () => {
         console.log("The Button is Clicked...");
         let newtext = text.toUpperCase();
         settext(newtext);
         props.showAlert("Text is Converted...","success ");
+            document.title="UpperCase Converted";
     }
     const handleOnClickmix = () => {
         console.log("Text is mixed...");
         let mix = text.toLowerCase().split(" ").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
         settext(mix);
         props.showAlert("Text is Converted...","success ");
+         document.title="Converted in Mix";
     }
     const handleOnClicklower = () => {
         let newletter = text.toLowerCase();
         settext(newletter);
         props.showAlert("Text is Converted...","success ");
+         document.title="LowerCase Converted";
     }
     const handleOnClickclear = () => {
         let clears = "";
         settext(clears);
         props.showAlert("Text is Cleared...","success ");
+         document.title="Clear";
     }
     const handleOnClickrepeat = () => {
         if (!text.trim()) {
@@ -54,6 +58,7 @@ export default function Textform(props) {
         copy.select();
         navigator.clipboard.writeText(copy.value);
         props.showAlert("Text is Copied...","success ");
+         document.title="Text Copied";
     }
     const handleOnChange = (event) => {
         console.log("Now write the text");
